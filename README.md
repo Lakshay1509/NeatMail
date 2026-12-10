@@ -56,7 +56,7 @@
 | Pricing | Pro $9/month ($7.50/month billed annually), Max $19/month ($15.83/month billed annually). 7-day free trial of Max and a 14-day money-back guarantee on the first payment. [Plans](https://www.neatmail.app/pricing) |
 | Self-hosting | Free for personal and commercial use |
 | License | Source-available under the [Elastic License 2.0](LICENSE) (ELv2). Reselling a hosted version or building a competing SaaS is not allowed |
-| AI models | gpt-5-mini and gpt-5-nano, via Azure OpenAI or OpenAI |
+| AI models | gpt-6.1-terra (drafts) and gpt-6-luna, via Azure OpenAI or OpenAI |
 | Your data | OAuth access you can revoke at any time. Email content is not stored, only metadata |
 | Security | CASA Tier 2 and ESOF verified |
 | Built by | [Lakshay Gupta](https://www.neatmail.app/about), since February 2026. Release notes in the [changelog](https://www.neatmail.app/changelog) |
@@ -266,7 +266,7 @@ graph TD
 
 - **Frontend**: Next.js 16.3, React 19, Tailwind CSS 4, shadcn/ui, TanStack Query
 - **Backend**: Hono.js, Prisma, PostgreSQL, Redis (Upstash), Clerk, BullMQ
-- **AI**: gpt-5-mini and gpt-5-nano via Azure OpenAI or OpenAI
+- **AI**: gpt-6.1-terra (drafts) and gpt-6-luna via Azure OpenAI or OpenAI
 - **Integrations**: Google APIs, Microsoft Graph API, DodoPay, Svix
 
 ---

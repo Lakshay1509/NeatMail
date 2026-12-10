@@ -418,7 +418,7 @@ export async function processDraft(job: Job<ProcessDraftData>) {
     receivedAt: new Date(emailData.receivedAt || Date.now()),
   };
 
-  // Cheap Jev gate before the draft-context API and gpt-5-mini. Fails open:
+  // Cheap Jev gate before the draft-context API and gpt-6.1-terra. Fails open:
   // on a Jev error we draft anyway, and the draft model's own noReplyNeeded
   // check still backs this up.
   try {

@@ -38,7 +38,7 @@ const openai = new OpenAI({
   maxRetries: 1,
 });
 
-const MODEL = "gpt-5-mini";
+const MODEL = "gpt-6-luna";
 const MAX_ITERATIONS = 8;
 const MAX_COMPLETION_TOKENS = 8000;
 const HISTORY_LIMIT = 8;
@@ -134,7 +134,7 @@ export async function collectTurn(
   };
 }
 
-// the chat agent: tool-calling loop over gpt-5-mini, provider-agnostic
+// the chat agent: tool-calling loop over gpt-6-luna, provider-agnostic
 // (gmail/outlook), confirm-before-destroy for anything irreversible.
 // caller (HTTP route / telegram worker) formats the returned AgentResult.
 export async function runAgent(
@@ -286,7 +286,9 @@ export async function runAgent(
     const message = await streamTurn(
       {
         model: MODEL,
-        reasoning_effort: "medium",
+        // gpt-6-luna only allows tools on Chat Completions with effort "none".
+        // ponytail: more reasoning means gpt-6.1-terra, which needs the Responses API
+        reasoning_effort: "none",
         tools: toolSchemas,
         tool_choice: "auto",
         // reasoning tokens count against this; 3000 left big reviews with empty content
@@ -358,7 +360,7 @@ export async function runAgent(
     const wrapUp = await streamTurn(
       {
         model: MODEL,
-        reasoning_effort: "low",
+        reasoning_effort: "none", // tools still attached, so same luna rule as above
         tools: toolSchemas,
         tool_choice: "none",
         max_completion_tokens: MAX_COMPLETION_TOKENS,

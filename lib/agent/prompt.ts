@@ -2,7 +2,7 @@ import type { ProviderKind } from "./types";
 
 /**
  * Grounding-first system prompt. The whole point of the rebuild: a capable
- * model (gpt-5-mini) plus hard rules about only stating what tools returned,
+ * model (gpt-6-luna) plus hard rules about only stating what tools returned,
  * drafts-only, and confirm-before-destroy.
  */
 export function buildSystemPrompt(opts: {

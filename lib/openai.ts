@@ -45,7 +45,7 @@ Apply the corrections and return the updated email draft as a JSON object.`,
   ];
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-5-mini",
+    model: "gpt-6-luna",
     messages,
     response_format: { type: "json_object" },
   });
@@ -68,7 +68,7 @@ export async function generateChatTitle(firstMessage: string): Promise<string> {
 
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-5-mini",
+      model: "gpt-6-luna",
       messages: [
         {
           role: "system" as const,

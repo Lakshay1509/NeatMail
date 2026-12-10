@@ -20,7 +20,7 @@ import { decrypt } from "@/lib/encode"
 import OpenAI from "openai";
 import { getUserConnectedProviders } from "@/lib/clerk"
 
-const deploymentName = "gpt-5-mini";
+const deploymentName = "gpt-6.1-terra";
 
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY!,
@@ -365,7 +365,7 @@ Return ONLY a JSON object strictly matching this schema:
   const completion = await openai.chat.completions.create({
     model: deploymentName,
     max_completion_tokens: MAX_OUTPUT_TOKENS,
-    reasoning_effort: "low",
+    reasoning_effort: "none", // terra scores the same at none vs low, minus the reasoning tokens
     response_format: {
       type: "json_schema",
       json_schema: {

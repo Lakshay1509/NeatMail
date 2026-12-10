@@ -164,7 +164,7 @@ async function senderMakesDatedCommitment(
   }
 }
 
-// Extraction: one gpt-5-nano call, only on gated candidates. The model turns
+// Extraction: one gpt-6-luna call, only on gated candidates. The model turns
 // natural language into a local wall-clock date; code turns that into a UTC
 // instant against the user's timezone (mirrors the calendar providers).
 
@@ -242,10 +242,9 @@ ${input.body.slice(0, 6000)}`;
   let rawContent = "";
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-5-nano",
-      max_completion_tokens: 400,
+      model: "gpt-6-luna",
+      max_completion_tokens: 1500, // reasoning counts against this; billed only for what is used
       reasoning_effort: "low",
-      seed: 42,
       response_format: {
         type: "json_schema",
         json_schema: {
@@ -289,6 +288,8 @@ ${input.body.slice(0, 6000)}`;
       ],
     });
     rawContent = completion.choices?.[0]?.message?.content ?? "";
+    // empty usually means reasoning ate the budget (finish_reason "length"), not "no promise"
+    if (!rawContent) console.warn("[extractInboundPromise] empty reply, finish_reason:", completion.choices?.[0]?.finish_reason);
   } catch (err) {
     console.error("[extractInboundPromise] OpenAI call failed:", err);
     return null;
@@ -514,10 +515,9 @@ ${input.body.slice(0, 6000)}`;
   let rawContent = "";
   try {
     const completion = await openai.chat.completions.create({
-      model: "gpt-5-nano",
-      max_completion_tokens: 400,
+      model: "gpt-6-luna",
+      max_completion_tokens: 1500, // reasoning counts against this; billed only for what is used
       reasoning_effort: "low",
-      seed: 42,
       response_format: {
         type: "json_schema",
         json_schema: {
@@ -561,6 +561,8 @@ ${input.body.slice(0, 6000)}`;
       ],
     });
     rawContent = completion.choices?.[0]?.message?.content ?? "";
+    // empty usually means reasoning ate the budget (finish_reason "length"), not "no promise"
+    if (!rawContent) console.warn("[extractOutboundPromise] empty reply, finish_reason:", completion.choices?.[0]?.finish_reason);
   } catch (err) {
     console.error("[extractOutboundPromise] OpenAI call failed:", err);
     return null;
@@ -618,7 +620,7 @@ Deadline: ${request.dueLabel}
 Write only the email body — no subject line, greeting, or sign-off. Just 2-4 natural lines.`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-5-mini",
+    model: "gpt-6-luna",
     messages: [
       {
         role: "system",
@@ -629,7 +631,6 @@ Write only the email body — no subject line, greeting, or sign-off. Just 2-4 n
     ],
     reasoning_effort: "low",
     max_completion_tokens: 500,
-    seed: 42,
   });
 
   return completion.choices[0]?.message?.content?.trim() ?? "";
@@ -655,7 +656,7 @@ Deadline (now passed): ${request.dueLabel}
 Write only the follow-up message body — no subject line, greeting, or sign-off. Just 2-3 natural lines.`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-5-mini",
+    model: "gpt-6-luna",
     messages: [
       {
         role: "system",
@@ -666,7 +667,6 @@ Write only the follow-up message body — no subject line, greeting, or sign-off
     ],
     reasoning_effort: "low",
     max_completion_tokens: 500,
-    seed: 42,
   });
 
   return completion.choices[0]?.message?.content?.trim() ?? "";

@@ -60,7 +60,7 @@ ${request.body.slice(0, 2000)}
 Write only the follow-up message body, no subject line, no greeting, no sign-off. Just 2-3 lines of natural follow-up text.`;
 
   const completion = await openai.chat.completions.create({
-    model: "gpt-5-mini",
+    model: "gpt-6-luna",
     messages: [
       {
         role: "system",
@@ -71,7 +71,6 @@ Write only the follow-up message body, no subject line, no greeting, no sign-off
     ],
     reasoning_effort: "low",
     max_completion_tokens: 500,
-    seed: 42,
   });
 
   return completion.choices[0]?.message?.content?.trim() ?? "";
